@@ -1,15 +1,11 @@
-# Master Media Design Thesis
-## HEAD, Geneva, 2026/27
+# Radio Tales
+## Voices from the middle of the ocean
 
-This folder leaves a trace of my documentation for my master thesis.
+Master in Media Design thesis — HEAD – Genève, Haute École d'Art et de Design, 2026/27
+Elena Gazzarrini, under the supervision of Félicien Goguey
 
-![](photos/intro.PNG)
+**Read the thesis online:** [egazzarr.github.io/waves.ON.waves](https://egazzarr.github.io/waves.ON.waves)
 
-#### Research Questions:
+<img src="photos/home.jpg" alt="Radio Tales" width="300">
 
-1. How could the critical use of radio devices open up ways to reappropriate the black boxes of communication in the constrained space of a sailing boat?
-
-2. How can the current radio network be challenged by employing a more eco-feminist approach, listening and imagining otherwise, and reconnecting to the radio-oceanic space?
-
-#### [This](https://docs.google.com/document/d/1QyAFCbq82Wv2VnBwuYVfgGu0j2MKPr-Xfmq18WlifTQ/edit?usp=sharing) is the Google doc where I write stuff, mainly comments about the environment and about books that I read
-#### [This](https://www.tldraw.com/f/SqBBJcFgW7ncyqGTwlZJ2?d=v-590.1794.1807.930.page) is the board where I dump ideas and images
+**Process examples:** [the tldraw board](https://www.tldraw.com/f/SqBBJcFgW7ncyqGTwlZJ2?d=v-590.1794.1807.930.page) where I collected ideas and images along the way.

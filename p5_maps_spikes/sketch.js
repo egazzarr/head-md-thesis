@@ -40,7 +40,8 @@ const hasGridMask = () => items.some(o => o.square && o.grid && !o.dead);
 
 let hollowNow = false, items = [], growers = [], strokes = [], strokeLayers = {}, SID = 0, count = 0, cur = null, down = false;
 let brush = 'spikes', size = 40, growth = 1, pointy = 0.3, pull = 0.5, live = true;
-let titleSize = 150, titleLead = 0.95, titleFont = 0, titleY = 0.04;
+let titleSize = 150, titleLead = 0.95, titleY = 0.04;
+let titleFont = FONTS.findIndex(([f]) => f === 'Merriweather'); // default title font
 let mp = null, mouseHd = 0, lastMove = 0, ctx = null, layer = null, lctx = null, ui = {};
 let colorName = 'black', PAL = {};
 

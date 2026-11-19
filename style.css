@@ -1,3 +1,33 @@
+/* Letter Gothic Std, the monospace of the PDF (copied from InDesign) */
+@font-face {
+  font-family: 'Letter Gothic Std';
+  src: url('fonts/LetterGothicStd.otf') format('opentype');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Letter Gothic Std';
+  src: url('fonts/LetterGothicStd-Slanted.otf') format('opentype');
+  font-weight: 100 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Letter Gothic Std';
+  src: url('fonts/LetterGothicStd-Bold.otf') format('opentype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Letter Gothic Std';
+  src: url('fonts/LetterGothicStd-BoldSlanted.otf') format('opentype');
+  font-weight: 600 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ---- Change these to restyle the whole site ---- */
 :root {
   --font: 'Merriweather', Georgia, serif;
@@ -9,7 +39,21 @@
   --text-size: 1rem;
   --gap: 2rem;
   --line: 1px solid #111;
-  --wave: #0033ff;
+  --mono: 'Letter Gothic Std', 'Courier New', monospace;
+  --tale: #5e67a9;           /* Radio Tales colour, from the PDF */
+  /* like InDesign's outer glow: the letters stay crisp, a wide faint
+     cloud follows the shape of the text block */
+  --tale-shadow: 0 0 16px rgba(94, 103, 169, 0.32),
+                 0 0 34px rgba(94, 103, 169, 0.26),
+                 0 0 60px rgba(94, 103, 169, 0.2);
+  --tale-image-opacity: 1;  /* drawings next to the Radio Tales */
+  /* the same glow for the wave (an SVG, so a filter instead of text-shadow) */
+  --tale-glow-filter: drop-shadow(0 0 6px rgba(94, 103, 169, 0.5))
+                      drop-shadow(0 0 14px rgba(94, 103, 169, 0.4))
+                      drop-shadow(0 0 26px rgba(94, 103, 169, 0.3));
+  --tale-glow-filter-strong: drop-shadow(0 0 6px rgba(94, 103, 169, 0.7))
+                             drop-shadow(0 0 16px rgba(94, 103, 169, 0.55))
+                             drop-shadow(0 0 32px rgba(94, 103, 169, 0.4));
 }
 
 * {
@@ -82,9 +126,11 @@ a:hover {
   max-width: 100%;
 }
 
-#glitch {
+/* Home page: one image, as wide as the whole right column */
+#home-image {
   display: block;
   width: 100%;
+  height: auto;
 }
 
 .experiment-frame {
@@ -100,7 +146,7 @@ a:hover {
   font-weight: 700;
 }
 
-/* Three glitch photos side by side, in research_questions.md */
+/* Photos side by side: wrap <img>s in <div class="photo-row"> */
 .photo-row {
   display: flex;
   gap: 1rem;
@@ -117,16 +163,19 @@ a:hover {
   position: fixed;
   top: 0;
   left: 33.333%;
-  width: 24px;
-  height: 48px;
-  margin-left: -12px;
+  width: 1rem;
+  height: 3.2rem;
+  margin-left: -0.5rem;
+  overflow: visible;
   pointer-events: none;
+  filter: var(--tale-glow-filter);
 }
 
+/* same wave, tint and glow as the Radio Tales, standing upright */
 #wave path {
   fill: none;
-  stroke: var(--wave);
-  stroke-width: 6;
+  stroke: var(--tale);
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 
@@ -152,8 +201,332 @@ a:hover {
   }
 
   #wave {
-    width: 16px;
-    height: 32px;
-    margin-left: -8px;
+    width: 0.75rem;
+    height: 2.4rem;
+    margin-left: -0.375rem;
+  }
+}
+
+/* Epigraph at the top of a chapter (a > quote in the .md files) */
+#content blockquote {
+  margin: 0 0 var(--gap);
+  padding: 0;
+  font-style: italic;
+  color: var(--link-hover);
+}
+
+#content blockquote p {
+  margin: 0.2rem 0;
+}
+
+/* Research questions, set apart from the text */
+/* Research questions, as in the PDF: very large light italic,
+   key words in bold italic */
+#content .research-question {
+  margin: calc(1.5 * var(--gap)) 0;
+  max-width: 14em;
+  font-style: italic;
+  font-size: 2.6em;
+  line-height: 1.15;
+}
+
+/* Footnotes: small lilac number in the text (like the wave), notes listed at the bottom */
+#content .fn-ref,
+#content .fn-back {
+  color: var(--tale);
+  cursor: pointer;
+}
+
+#content sup {
+  line-height: 0;
+}
+
+#content .footnotes {
+  margin-top: calc(2 * var(--gap));
+  padding-top: var(--gap);
+  border-top: var(--line);
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+#content .footnotes li {
+  margin-bottom: 0.6rem;
+}
+
+/* ---- Thesis chapters ---- */
+
+/* Subchapter titles (VOICES IN THE DISTANCE...): horizontal, in thin
+   spaced-out monospace capitals like the PDF, jittering lightly, like a
+   signal that is not quite tuned. */
+#content h2.section {
+  margin: var(--gap) 0 calc(0.5 * var(--gap));
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: 1.5em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#content h2.section {
+  animation: jitter 7s steps(1) infinite;
+}
+
+@keyframes jitter {
+  0%, 86%, 100% { transform: translate(0, 0); opacity: 1; }
+  88% { transform: translate(1px, 0); }
+  90% { transform: translate(-1px, 1px); opacity: 0.75; }
+  92% { transform: translate(0, -1px); opacity: 1; }
+  95% { transform: translate(1px, 1px); }
+  97% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #content h2.section { animation: none; }
+}
+
+/* Closing Remarks: the last lines, stepped like in the PDF, then the photo */
+#content .closing-lines {
+  margin: calc(2 * var(--gap)) 0;
+}
+
+#content .closing-lines p {
+  margin: 0;
+}
+
+/* A photo closing a chapter (Closing Remarks, Note on Visual Elements) */
+#content .chapter-photo {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 2 * var(--gap));
+  margin: calc(2 * var(--gap)) 0;
+}
+
+/* Bibliography: one reference per paragraph, hanging indent, long
+   web addresses allowed to break so the page never scrolls sideways */
+#content .bibliography {
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+#content .bibliography p {
+  margin: 0 0 0.9rem;
+  padding-left: 2em;
+  text-indent: -2em;
+  overflow-wrap: anywhere;
+}
+
+#content .bibliography a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* Interviews: a clear gap before each person */
+#content h2:not(.section) {
+  margin-top: var(--gap);
+}
+
+/* Intermezzo: the images in rows of three, all the same size,
+   with small gaps */
+#content .intermezzo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+#content .intermezzo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 7;
+  object-fit: cover;
+}
+
+/* Hidden on screen, still read out by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Long quotations: indented, italic, a bit larger, citation below */
+#content .quote {
+  margin: var(--gap) 0 var(--gap) var(--gap);
+  font-style: italic;
+  font-size: 1.1em;
+}
+
+#content .quote p {
+  margin: 0 0 0.6rem;
+}
+
+#content .quote .cite {
+  font-style: normal;
+  font-size: 0.8em;
+}
+
+/* ---- Radio Tales ----
+   In the text only a small lilac wave shows, in a soft glow, alone on
+   its line in the middle, drifting slightly. Clicking it unfolds the
+   story (with its name) downward. */
+#content .radio-tale {
+  margin: 1.2rem 0;
+}
+
+.tale-link {
+  display: block;
+  margin: 0 auto;  /* centred on its line */
+  padding: 0.8rem 0.6rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--tale);
+  filter: var(--tale-glow-filter);
+  transition: filter 0.6s;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.tale-link svg {
+  display: block;
+  width: 3.2rem;
+  height: 1rem;
+  overflow: visible;
+}
+
+.tale-link path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.tale-link:hover,
+.tale-link:focus-visible,
+.radio-tale.open .tale-link {
+  filter: var(--tale-glow-filter-strong);
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0); }
+  30%  { transform: translate(6px, -4px); }
+  65%  { transform: translate(-4px, 4px); }
+  100% { transform: translate(3px, -2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tale-link { animation: none; }
+}
+
+/* The story, folded (0fr) or unfolded (1fr) */
+#content .tale-story {
+  container-type: inline-size;  /* lets the drawing check the room it has */
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.8s ease;
+}
+
+#content .radio-tale.open .tale-story {
+  grid-template-rows: 1fr;
+}
+
+#content .tale-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 2.5rem;
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.8s;
+  padding: 0 1.5rem 0 3rem;  /* side margins; also room for the glow */
+}
+
+#content .radio-tale.open .tale-inner {
+  visibility: visible;
+}
+
+/* The story: centred text, in a column on the left, set a bit tighter
+   than the thesis so it stays close to the height of its drawing */
+#content .tale-text {
+  flex: 1 1 auto;
+  max-width: 26em;
+  padding: 2rem 0 2.5rem;  /* room above and below for the glow */
+  text-align: center;
+  font-family: var(--mono);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--tale);
+  text-shadow: var(--tale-shadow);
+}
+
+#content .tale-text p {
+  margin: 0 0 0.7em;
+  white-space: pre-line; /* keep line breaks written in the .md */
+}
+
+/* the tale's name, at the top of the opened story */
+#content .tale-text .tale-heading {
+  margin-bottom: 1.2em;
+  font-size: 1.6em;
+}
+
+#content .tale-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* The tale's drawing (data-image in the .md), on the right, as tall as
+   the text (index.html sets the height). Two drawings (radio tale 5)
+   sit one under the other and share that height. */
+#content .tale-images {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 45%;
+  margin: 2rem 0 2.5rem;
+  opacity: var(--tale-image-opacity);
+}
+
+/* Not enough room for the text and a drawing beside it (about 36rem):
+   leave the drawing out, and centre the text */
+@container (max-width: 36rem) {
+  #content .tale-images {
+    display: none;
+  }
+
+  #content .tale-text {
+    margin: 0 auto;
+  }
+}
+
+#content .tale-images img {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+#content .tale-symbol {
+  font-family: 'DejaVu Sans', 'Segoe UI Symbol', sans-serif;
+  font-style: normal;
+  font-size: 2em;
+}
+
+/* Phone held vertically: smaller subchapter titles and tale margins */
+@media (max-width: 600px) and (orientation: portrait) {
+  #content h2.section {
+    font-size: 1.1em;
+    letter-spacing: 0.05em;
+  }
+
+  #content .tale-inner {
+    gap: 1rem;
+    padding: 0 0.5rem 0 1rem;
   }
 }
